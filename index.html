@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIT — Inventory & Sales</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <p class="eyebrow">SIT</p>
+    <h1>Shop Dashboard</h1>
+    <p class="subtitle">Orders, products and sales</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- HOME -->
+    <section id="home-view" class="view">
+
+      <h2>What do you want to do?</h2>
+
+      <div class="action-grid">
+
+        <button class="action" data-view="new-order-view">
+          <strong>🛒 NEW ORDER</strong>
+          <small>Add a customer order</small>
+        </button>
+
+        <button class="action" data-view="manage-products-view">
+          <strong>📦 MANAGE PRODUCTS</strong>
+          <small>Add products or update prices</small>
+        </button>
+
+        <button class="action" data-view="remaining-orders-view">
+          <strong id="pending-action-label">
+            ⏳ REMAINING ORDERS (0)
+          </strong>
+          <small>Orders that still need to be completed</small>
+        </button>
+
+        <button class="action" data-view="sales-records-view">
+          <strong>📊 SALES & RECORDS</strong>
+          <small>View completed sales</small>
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- NEW ORDER -->
+    <section id="new-order-view" class="view" hidden>
+
+      <button class="back" data-view="home-view">← Home</button>
+
+      <article class="card">
+
+        <p class="kicker">New Order</p>
+        <h2>Customer Order</h2>
+
+        <form id="order-form">
+
+          <label for="customer-name">
+            Customer Name
+          </label>
+
+          <input
+            id="customer-name"
+            name="customerName"
+            type="text"
+            placeholder="e.g. Rahul"
+            required
+          >
+
+          <label for="order-product">
+            Product
+          </label>
+
+          <select
+            id="order-product"
+            name="productId"
+            required
+          >
+            <option value="">
+              Loading products...
+            </option>
+          </select>
+
+          <label for="quantity">
+            Quantity
+          </label>
+
+          <input
+            id="quantity"
+            name="quantity"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="1"
+            required
+          >
+
+          <button class="primary" type="submit">
+            PLACE ORDER
+          </button>
+
+        </form>
+
+        <p
+          id="order-form-message"
+          class="message"
+          hidden
+        ></p>
+
+      </article>
+
+    </section>
+
+
+    <!-- MANAGE PRODUCTS -->
+    <section id="manage-products-view" class="view" hidden>
+
+      <button class="back" data-view="home-view">
+        ← Home
+      </button>
+
+      <article class="card">
+
+        <p class="kicker">Products</p>
+        <h2>Add Product</h2>
+
+        <form id="product-form">
+
+          <label for="name">
+            Product Name
+          </label>
+
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="e.g. Notebook"
+            required
+          >
+
+          <label for="price">
+            Price
+          </label>
+
+          <input
+            id="price"
+            name="price"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="0.00"
+            required
+          >
+
+          <button type="submit">
+            ADD PRODUCT
+          </button>
+
+        </form>
+
+        <p
+          id="form-message"
+          class="message"
+          hidden
+        ></p>
+
+      </article>
+
+
+      <article class="card">
+
+        <h2>Products</h2>
+
+        <p
+          id="products-message"
+          class="message"
+        >
+          Loading products...
+        </p>
+
+        <div
+          id="products-list"
+          class="list"
+          hidden
+        ></div>
+
+      </article>
+
+    </section>
+
+
+    <!-- REMAINING ORDERS -->
+    <section id="remaining-orders-view" class="view" hidden>
+
+      <button class="back" data-view="home-view">
+        ← Home
+      </button>
+
+      <article class="card">
+
+        <p class="kicker">Pending</p>
+
+        <h2>Remaining Orders</h2>
+
+        <p
+          id="pending-message"
+          class="message"
+        >
+          Loading orders...
+        </p>
+
+        <div
+          id="pending-list"
+          class="list"
+          hidden
+        ></div>
+
+      </article>
+
+    </section>
+
+
+    <!-- SALES & RECORDS -->
+    <section id="sales-records-view" class="view" hidden>
+
+      <button class="back" data-view="home-view">
+        ← Home
+      </button>
+
+      <article class="card">
+
+        <p class="kicker">Completed</p>
+
+        <h2>Sales & Records</h2>
+
+        <p
+          id="completed-message"
+          class="message"
+        >
+          Loading sales...
+        </p>
+
+        <div
+          id="completed-list"
+          class="list"
+          hidden
+        ></div>
+
+      </article>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
