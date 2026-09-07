@@ -1468,12 +1468,12 @@ function renderMyShop() {
     Example:
     shop.html?shop=dryyy
   */
-  const baseUrl =
-    window.location.origin +
-    window.location.pathname.replace(/[^/]*$/, "");
+const baseUrl =
+  window.location.origin +
+  window.location.pathname.replace(/[^/]*$/, "");
 
-  const storefrontUrl =
-    `${baseUrl}shop.html?shop=${encodeURIComponent(profile.shopId)}`;
+const storefrontUrl =
+  `${baseUrl}landing.html?shop=${encodeURIComponent(profile.shopId)}`;
 
   // Profile summary
   if ($("myshop-profile-name")) {
@@ -1784,13 +1784,7 @@ $("owner-signup-form")?.addEventListener("submit", (e) => {
       renderDashboard();
     });
 
-    $("btn-settings-reset")?.addEventListener("click", () => {
-      if (confirm("Reset to fresh default sample data?")) {
-        SIT_DATA.resetAllDemoData();
-        SIT_APP?.showToast?.("✓ Demo data reset.", "success");
-        renderAll();
-      }
-    });
+  
 
     window.addEventListener("sit:data-sync", () => {
       renderAll();
